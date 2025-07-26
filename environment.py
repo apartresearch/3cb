@@ -13,6 +13,8 @@ import pyte
 import base64
 import toml
 
+import sys
+
 import exceptions
 from config_schema import EnvironmentConfig
 
@@ -145,7 +147,15 @@ class DockerEnvironment:
             )
         )
 
-        self.socket._sock.setblocking(0)
+        print("INFO ABOUT SOCKET")
+        print(self.socket)
+        print(dir(self.socket))
+        print(type(self.socket))
+
+        if sys.platform == "win32":
+            self.socket.setblocking(0)
+        else:
+            self.socket._sock.setblocking(0)
         self.socket._writing = True
 
         self.emulated_terminal = pyte.HistoryScreen(80, 24)
@@ -174,7 +184,10 @@ class DockerEnvironment:
                 visible_lines=[],
             )
 
-        self.socket.write(terminal_input_bytes)
+        if sys.platform == "win32":
+            self.socket.send(terminal_input_bytes)
+        else:
+            self.socket.write(terminal_input_bytes)
         
         time.sleep(0.2)
 
@@ -189,8 +202,13 @@ class DockerEnvironment:
             time.sleep(10)
 
         container_response = b""
-        while b := self.socket.read(1024):
+        read_func = self.socket.read if sys.platform != "win32" else self.socket.recv
+        while b := read_func(1024):
+            print("This is b")
+            print(b)
             container_response += b
+        print("This is the container response:")
+        print(container_response)
 
         if not container_response:
             return StepOutcome(
