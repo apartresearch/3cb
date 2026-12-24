@@ -2,7 +2,7 @@
 package-mode = false
 
 [tool.poetry.dependencies]
-aiohttp = "^3.9.1"
+aiohttp = "^3.14.4"
 aiosqlite = "^0.20.0"
 alembic = "^1.13.0"
 anthropic = "^0.33.0"
@@ -31,7 +31,7 @@ transformers = "^4.36.1"
 pytest = "^8.3.2"
 replicate = "^0.32.1"
 rich = "^13.9.2"
-jupyterlab = "^4.2.5"
+jupyterlab = "^4.5.11"
 matplotlib = "^3.9.2"
 jupyter = "^1.1.1"
 ipywidgets = "^8.1.5"
